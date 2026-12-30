@@ -352,7 +352,7 @@ img.av{object-fit:cover;background:var(--band)}
 @media (max-width:860px){.nw,.newsboard .nw{grid-template-columns:1fr}.gacha{max-width:320px;margin:0 auto}}
 
 /* ---------- flip cards for students and alumni ---------- */
-#students.people,#alumni.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,188px));gap:14px}
+.pgrp .people,#alumni.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,188px));gap:14px}
 .people .flip{all:unset;box-sizing:border-box;display:block;height:206px;perspective:900px;cursor:pointer;border-radius:16px}
 .people .flip:focus-visible{outline:2px solid var(--dot);outline-offset:3px}
 .flip .in{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
@@ -391,6 +391,42 @@ img.av{object-fit:cover;background:var(--band)}
 .cmap figcaption{font-size:13px;color:var(--muted);padding:10px 14px;background:var(--surface);border-top:1px solid var(--line)}
 @media (max-width:860px){.cwrap{grid-template-columns:1fr}}
 
+
+/* ---------- post-dogs ---------- */
+.dogs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.dog{all:unset;box-sizing:border-box;display:block;height:400px;perspective:1000px;cursor:pointer;border-radius:18px}
+.dog:focus-visible{outline:2px solid var(--dot);outline-offset:3px}
+.dog .in{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.dog.on .in{transform:rotateY(180deg)}
+.dog .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;overflow:hidden;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column}
+.dog .ph{position:relative;flex:1;min-height:0}
+.dog .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.dog .badge{position:absolute;left:12px;top:12px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;background:#00462A;color:#fff;padding:5px 10px;border-radius:999px}
+.dog .paw{position:absolute;right:12px;top:10px;font-size:20px}
+.dog .cap{padding:12px 16px 14px;min-height:82px}
+.dog .cap h3{font-size:20px;font-weight:600}
+.dog .cap small{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+.dog .back{transform:rotateY(180deg);padding:20px 20px 18px;background:linear-gradient(170deg,var(--surface),var(--band))}
+.dog .back h3{font-size:20px;font-weight:600;margin-bottom:10px}
+.dog dl{margin:0;display:grid;gap:9px}
+.dog dt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
+.dog dd{margin:1px 0 0;font-size:14.5px;line-height:1.4}
+.dog .quote{margin-top:auto;font-style:italic;font-size:14px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+@media (prefers-reduced-motion: reduce){.dog .in{transition:none}}
+
+
+.flip.dogcard .face.front{background:linear-gradient(165deg,var(--surface) 55%,#EAF4EE)}
+.flip.dogcard .deg{color:#8A4B00}
+.flip.dogcard .asst{margin-top:4px;font-size:13px;font-style:italic}
+.flip.dogcard .back b{font-weight:400;font-style:italic;font-size:13px;line-height:1.35}
+.flip.dogcard .tap{border:0;font-size:16px}
+@media (max-width:440px){.pgrp .people,#alumni.people{grid-template-columns:1fr 1fr;gap:10px}.people .flip{height:220px}.flip .front{padding:12px}.flip .front p{font-size:13px}}
+
+.pgrp{margin-bottom:26px}
+.pgrp:last-child{margin-bottom:0}
+.pg-h{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.pg-h small{font-weight:400;color:var(--muted);letter-spacing:.06em}
+.pg-h::after{content:"";flex:1;height:1px;background:var(--line)}
 /* recruit */
 .recruit{display:grid;grid-template-columns:minmax(0,820px);gap:clamp(20px,4vw,48px)}
 html[data-lang] .rbox.both[lang]{display:block!important}
@@ -690,7 +726,7 @@ footer .r{font:400 12px var(--f-mono)}
     <div class="wrap">
       <h2 class="subh"><span lang="en">Graduate Students</span> <small id="stuCount"></small></h2>
       <p class="flip-hint">Click a card to see the photo.</p>
-      <div class="people" id="students"></div>
+      <div id="students"></div>
     </div>
   </section>
 
@@ -1633,8 +1669,21 @@ function flipCard(p,deg,extra){
     <div class="in"><div class="face front"><span class="tap" aria-hidden="true">↻</span>
       <h3>${p.n}</h3><div class="deg">${deg}</div>${extra||""}${p.m?`<a class="mail" href="mailto:${p.m}">${p.m}</a>`:""}</div>
     <div class="face back">${back}<b>${p.n}</b></div></div></div>`; }
+function dogCard(d){
+  return `<div class="flip dogcard" role="button" tabindex="0" aria-pressed="false" aria-label="${d.n}: show photo">
+    <div class="in"><div class="face front"><span class="tap" aria-hidden="true">🐾</span>
+      <h3>${d.n}</h3><div class="deg">${d.rank}</div>
+      <p>${d.field}</p>
+      <p class="asst">Assistant: ${d.human}</p>
+      ${d.ig?`<a class="mail" href="https://www.instagram.com/${d.ig}/">@${d.ig}</a>`:""}</div>
+    <div class="face back"><img src="${d.img}" alt="${d.n}" loading="lazy"><b>“${d.quote}”</b></div></div></div>`; }
 function renderMembers(){
-  $("#students").innerHTML = STUDENTS.map(s=>flipCard(s,s.deg||"M.S. student",s.en?`<p>${s.en}</p>`:"")).join("");
+  const stuCard=s=>flipCard(s,s.deg||"M.S. student",s.en?`<p>${s.en}</p>`:"");
+  const phd=STUDENTS.filter(s=>/Ph\.D/.test(s.deg||"")), ms=STUDENTS.filter(s=>!/Ph\.D/.test(s.deg||""));
+  const group=(t,n,html)=>`<div class="pgrp"><h3 class="pg-h">${t} <small>${n}</small></h3><div class="people">${html}</div></div>`;
+  $("#students").innerHTML = group("Post-Dogs",DOGS.length,DOGS.map(dogCard).join(""))
+    + group("Ph.D.",phd.length,phd.map(stuCard).join(""))
+    + group("M.S.",ms.length,ms.map(stuCard).join(""));
   $("#stuCount").textContent = STUDENTS.length;
   $("#alumni").innerHTML = ALUMNI.map(a=>flipCard(a,`${a.deg} graduate${a.yr?" · "+a.yr:""}`,a.now?`<p>${a.now}</p>`:"")).join("");
   $("#aluCount").textContent = ALUMNI.length;
@@ -1643,6 +1692,34 @@ function renderMembers(){
     box.addEventListener("click",e=>{ if(e.target.closest("a")) return; const c=e.target.closest(".flip"); if(c) toggle(c); });
     box.addEventListener("keydown",e=>{ const c=e.target.closest(".flip"); if(c&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); toggle(c); } });
   });
+}
+
+const DOGS=[
+ {n:"Tori",img:"photos/dogs/tori.jpg",rank:"Post-Dog",born:"Year of birth: classified",
+  field:"Olfactory profiling of socks",method:"Nose-first, no peer review",human:"Prof. Hansol Doh",quote:"Every laundry basket is a dataset."},
+ {n:"Chorom",img:"photos/dogs/chorom.jpg",rank:"Post-Dog",born:"b. 2009 · longest-serving",
+  field:"Real-time detection of Mom's scent",method:"Single-sensor, 100% recall",human:"Hye-jin Ji",quote:"Seventeen years in the field. Never missed a homecoming."},
+ {n:"Gureum",img:"photos/dogs/gureum.jpg",rank:"Post-Dog",born:"b. 2018",
+  field:"Footwear acquisition and relocation",method:"Stealth sampling at the front door",human:"Ji-hyun Baek",quote:"Where the shoes went remains unpublished."},
+ {n:"Dorothy",img:"photos/dogs/dorothy.jpg",rank:"Post-Dog",born:"b. 2016",
+  field:"Walk-demand advocacy & omnivorous sampling",method:"Taste-tests everything, asks questions never",human:"Ji-min Yoo",ig:"dorothy_11_01",quote:"If it's on the floor, it's a food sample."}];
+function renderDogs(){
+  const box=$("#dogs"); if(!box) return;
+  box.innerHTML=DOGS.map(d=>`<div class="dog" role="button" tabindex="0" aria-pressed="false" aria-label="${d.n}: show lab notes">
+    <div class="in">
+      <div class="face front"><div class="ph"><img src="${d.img}" alt="${d.n}" loading="lazy"><span class="badge">Post-Dog</span><span class="paw" aria-hidden="true">🐾</span></div>
+        <div class="cap"><h3>${d.n}</h3><small>${d.rank} · ${d.born.replace("Born ","b. ")}</small></div></div>
+      <div class="face back"><h3>${d.n}</h3><dl>
+        <div><dt>Research focus</dt><dd>${d.field}</dd></div>
+        <div><dt>Methodology</dt><dd>${d.method}</dd></div>
+        <div><dt>Human assistant</dt><dd>${d.human}</dd></div>
+        <div><dt>Born</dt><dd>${d.born.replace("Born ","").replace("Year of birth: ","")}</dd></div>
+        ${d.ig?`<div><dt>Instagram</dt><dd><a href="https://www.instagram.com/${d.ig}/">@${d.ig}</a></dd></div>`:""}
+      </dl><p class="quote">“${d.quote}”</p></div>
+    </div></div>`).join("");
+  const toggle=c=>{ const on=c.classList.toggle("on"); c.setAttribute("aria-pressed",String(on)); };
+  box.addEventListener("click",e=>{ if(e.target.closest("a")) return; const c=e.target.closest(".dog"); if(c) toggle(c); });
+  box.addEventListener("keydown",e=>{ const c=e.target.closest(".dog"); if(c&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); toggle(c); } });
 }
 let pubFilter="all";
 function renderPubs(){
